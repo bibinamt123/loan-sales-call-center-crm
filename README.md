@@ -1,19 +1,20 @@
 ﻿# Loan Sales & Call Centre CRM
 
-A web-based Customer Relationship Management (CRM) system that helps manage loan leads, staff assignments, customer follow-ups, document verification, and loan applications.
+A web-based Customer Relationship Management (CRM) system designed to manage loan leads, staff assignments, customer follow-ups, document verification, and loan applications.
 
 ## Technology Stack
 
-- Frontend: React.js, Vite, CSS
-- Backend: Node.js, Express.js
-- Database: MySQL
-- Authentication: JWT and bcryptjs
-- API Testing: Postman
-- Version Control: Git and GitHub
+- **Frontend:** React.js, Vite, CSS
+- **Backend:** Node.js, Express.js
+- **Database:** MySQL
+- **Authentication:** JWT and bcryptjs
+- **API Testing:** Postman
+- **Version Control:** Git and GitHub
 
 ## Main Features
 
 ### Admin Portal
+
 - Dashboard and performance reports
 - Employee and user management
 - Lead creation, bulk CSV upload, and assignment
@@ -24,6 +25,7 @@ A web-based Customer Relationship Management (CRM) system that helps manage loan
 - Employee call targets and performance monitoring
 
 ### Staff Portal
+
 - View assigned leads
 - Update call status and remarks
 - Schedule and complete follow-ups
@@ -32,7 +34,10 @@ A web-based Customer Relationship Management (CRM) system that helps manage loan
 - View personal performance
 
 ### Mobile Admin Interface
-A mobile-friendly Admin interface is available at `/admin/mobile`.
+
+A mobile-friendly Admin interface is available at:
+
+`http://localhost:5173/admin/mobile`
 
 ## Project Structure
 
@@ -49,54 +54,66 @@ loan-crm/
 │   ├── src/
 │   ├── .env.example
 │   └── package.json
-└── database/
-    └── loan_crm.sql
-
+├── database/
+│   └── loan_crm.sql
+└── README.md
+```
 
 ## Local Installation
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/bibinamt123/loan-sales-call-center-crm.git
 cd loan-sales-call-center-crm
-
 ```
 
-### 2. Set up the database
+### 2. Set Up the Database
 
-- Open MySQL Workbench.
-- Create a database named `loan_crm`.
-- Import `database/loan_crm.sql`.
+1. Open MySQL Workbench.
+2. Create a database named `loan_crm`.
+3. Import the `database/loan_crm.sql` file into the database.
 
-### 3. Configure the backend
+### 3. Configure the Backend
 
-Create `backend/.env` using `backend/.env.example` as a template. Add your MySQL credentials, JWT secret, and demo account variables.
+Create a `.env` file inside the `backend` folder using `backend/.env.example` as a template.
 
-### 4. Install and start the backend
+Add your MySQL connection details, JWT secret, and demo account credentials.
+
+### 4. Install and Start the Backend
+
+Open a terminal in the project folder:
 
 ```bash
 cd backend
 npm install
+```
+
+Create the demo Admin and Staff accounts:
+
+```bash
 node scripts/createAdmin.js
 node scripts/createStaff.js
+```
+
+Start the backend server:
+
+```bash
 npm start
 ```
 
 Backend URL: `http://localhost:5000`
 
-### 5. Configure and start the frontend
+### 5. Configure and Start the Frontend
 
-Open another terminal:
+Open another terminal in the project folder:
 
 ```bash
 cd frontend
 npm install
 ```
 
-Create `frontend/.env` using `frontend/.env.example` as a template.
-
-Add:
+Create a `.env` file inside the `frontend` folder and add:
 
 ```env
 VITE_API_URL=http://localhost:5000/api
@@ -114,7 +131,7 @@ Mobile Admin URL: `http://localhost:5173/admin/mobile`
 
 ## Production Build
 
-From the frontend folder:
+From the frontend folder, run:
 
 ```bash
 npm run build
@@ -124,16 +141,17 @@ Production files are generated in `frontend/dist`.
 
 ## Demo Credentials
 
-Admin and Staff demo accounts are created using backend environment variables. Use dedicated test credentials for evaluation.
+Admin and Staff demo accounts are created using the credentials configured in the backend environment variables.
+
+Use the dedicated test credentials provided separately for evaluation.
 
 ## Security Notes
 
-- Never commit `.env` files.
-- Use a strong JWT secret in production.
+- Never commit `.env` files to the public repository.
+- Use a strong JWT secret.
 - Use dedicated test accounts for evaluation.
-- Configure the deployed frontend URL in the backend environment.
+- Configure the deployed frontend URL in the backend environment when deploying.
 
 ## Repository
 
-https://github.com/bibinamt123/loan-sales-call-center-crm
-```
+[GitHub Repository](https://github.com/bibinamt123/loan-sales-call-center-crm)
