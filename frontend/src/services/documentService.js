@@ -1,5 +1,5 @@
 
-const API_URL = "http://localhost:5000/api";
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 
 // Upload a customer document
 export const uploadCustomerDocument = async (token, documentDetails) => {
@@ -48,7 +48,7 @@ export const getMyDocuments = async (token) => {
 // Get all customer documents (Admin)
 export const getAllDocuments = async (token) => {
   const response = await fetch(
-    "http://localhost:5000/api/leads/documents",
+    `${API_URL}/leads/documents`,
     {
       method: "GET",
       headers: {
@@ -74,7 +74,7 @@ export const verifyCustomerDocument = async (
   verificationRemarks = ""
 ) => {
   const response = await fetch(
-    `http://localhost:5000/api/leads/documents/${documentId}/verify`,
+    `${API_URL}/leads/documents/${documentId}/verify`,
     {
       method: "PATCH",
       headers: {

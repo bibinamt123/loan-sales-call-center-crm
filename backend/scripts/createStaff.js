@@ -11,9 +11,13 @@ const createStaff = async () => {
         await connection.beginTransaction();
 
         const name = "CRM Staff";
-        const email = "staff@loancrm.com";
-        const password = "Staff@123";
-        const phone = "9876543210";
+        const email = process.env.STAFF_EMAIL;
+        const password = process.env.STAFF_PASSWORD;
+        const phone = process.env.STAFF_PHONE || "9876543210";
+
+        if (!email || !password) {
+            throw new Error("STAFF_EMAIL and STAFF_PASSWORD must be configured.");
+        }
 
         const [existing] = await connection.query(
             "SELECT id FROM users WHERE email = ?",

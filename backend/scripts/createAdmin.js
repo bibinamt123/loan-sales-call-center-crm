@@ -6,8 +6,12 @@ const bcrypt = require("bcryptjs");
 const createAdmin = async () => {
     try {
         const name = "CRM Admin";
-        const email = "admin@loancrm.com";
-        const password = "Admin@123";
+        const email = process.env.ADMIN_EMAIL;
+        const password = process.env.ADMIN_PASSWORD;
+
+        if (!email || !password) {
+            throw new Error("ADMIN_EMAIL and ADMIN_PASSWORD must be configured.");
+        }
 
         const [existing] = await db.query(
             "SELECT id FROM users WHERE email = ?",
